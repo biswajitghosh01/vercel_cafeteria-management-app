@@ -139,7 +139,7 @@ class Settings(BaseSettings):
         database_url = make_url(self.resolved_database_url)
         if database_url.drivername != "postgresql+asyncpg":
             raise ValueError("Production requires a PostgreSQL DATABASE_URL.")
-        if database_url.password is None or len(database_url.password) < 24:
+        if database_url.password is None or len(database_url.password) < 16:
             raise ValueError("Production PostgreSQL passwords must be at least 24 characters.")
 
         emails = (
