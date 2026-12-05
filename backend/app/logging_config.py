@@ -5,7 +5,11 @@ from app.config import settings
 
 def configure_logging() -> Path:
     log_dir = Path(settings.log_dir)
-    log_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        log_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        log_dir = Path("/tmp") / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / "api.log"
     level = getattr(logging, settings.log_level.upper(), logging.INFO)
     root = logging.getLogger()
