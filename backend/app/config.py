@@ -120,6 +120,7 @@ class Settings(BaseSettings):
         # asyncpg does not accept channel_binding
         if "channel_binding=" in url:
             url = url.replace("&channel_binding=require", "").replace("?channel_binding=require&", "?").replace("?channel_binding=require", "")
+        url = url.replace("sslmode=require", "ssl=require")
         return url
 
     @property
