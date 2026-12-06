@@ -38,7 +38,7 @@ export const branding: Branding = {
   productName: env.VITE_PRODUCT_NAME || "OpsLedger",
   companyName: env.VITE_COMPANY_NAME || "My Company",
   titleModifier: env.VITE_TITLE_MODIFIER || "Operations & Finance",
-  logoUrl: env.VITE_LOGO_URL || "/assets/logo.svg",
+  logoUrl: env.VITE_LOGO_URL || "/logo.png",
   brandImageUrl: env.VITE_BRAND_IMAGE_URL || "/assets/logo.svg",
   faviconUrl: env.VITE_FAVICON_URL || "/favicon.svg",
   primaryColor: env.VITE_PRIMARY_COLOR || "#4f46e5",
