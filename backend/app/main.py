@@ -79,9 +79,15 @@ async def lifespan(app: FastAPI):
     if os.getenv("SKIP_STARTUP_DDL") == "1":
         logger.info("SKIP_STARTUP_DDL=1; assuming schema is already migrated.")
     else:
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-        await seed_users()
+        try:
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
+        except Exception as exc:
+            logger.warning("Startup DDL skipped/failed: %s", exc)
+        try:
+            await seed_users()
+        except Exception as exc:
+            logger.warning("Seed skipped/failed: %s", exc)
 
     logger.info("Startup complete. Log file: %s", get_log_path())
     yield
