@@ -117,6 +117,9 @@ class Settings(BaseSettings):
         url = self.database_url.strip()
         if url.startswith("postgresql://"):
             url = "postgresql+asyncpg://" + url[len("postgresql://"):]
+        # asyncpg does not accept channel_binding
+        if "channel_binding=" in url:
+            url = url.replace("&channel_binding=require", "").replace("?channel_binding=require&", "?").replace("?channel_binding=require", "")
         return url
 
     @property
