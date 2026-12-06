@@ -114,7 +114,10 @@ class Settings(BaseSettings):
                     "ENVIRONMENT=production. Set a real postgresql+asyncpg:// URL."
                 )
             return "sqlite+aiosqlite:///./opsledger_dev.db"
-        return self.database_url.strip()
+        url = self.database_url.strip()
+        if url.startswith("postgresql://"):
+            url = "postgresql+asyncpg://" + url[len("postgresql://"):]
+        return url
 
     @property
     def is_sqlite(self) -> bool:
